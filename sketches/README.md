@@ -1,7 +1,8 @@
 # Vibearium glyph sketches
 
-These are the source drawings for the Vibearium icons. The traced icons go in
-`assets/vibearium/`.
+These are the source drawings for the Vibearium icons. Each sketch gives two
+icons in `assets/vibearium/`: the drawing itself, and a flat-colour version that
+shows when you hover the card.
 
 Draw one glyph per tool. Black marker on white paper, roughly 5 cm square. One
 stroke per shape. No shading, no fill, no text.
@@ -17,24 +18,28 @@ wide. Put the file in this folder with the name below.
 | `coalitiestatengeneraal.png` | a half circle of seats, like a parliament |
 | `ytsum.png` | a play triangle above three short lines |
 
-If you prefer a vector tool, draw in Inkscape and export SVG. The trace script
-only works on a raster image, so a vector drawing needs a raster export first.
-
 ## Tracing a sketch
 
 ```
-python3 sketches/trace-icon.py sketches/allage.png assets/vibearium/allage.svg
+python3 sketches/flat-colour.py sketches/allage.png \
+    assets/vibearium/allage-drawing.webp assets/vibearium/allage-flat.webp
 ```
 
-The script needs Pillow and Docker. It thresholds the paper, drops speckle,
-widens the lines to marker thickness, crops to the drawing, traces it with
-potrace, and writes an SVG in ink colour `#2b2b2b`.
+The script needs Pillow. It removes the paper tone, crops to the drawing, and
+writes both webp files at 360 px. The drawing gets a clean white paper and a
+darkened pencil line. The flat version fills the closed shapes in the line work
+with the palette in the script: cream and peach for the cake, teal for the
+planets, ochre for the flame.
 
-Tune the result with `--stroke` (line thickness, default 6), `--min-size`
-(smallest dot to keep, default 25), and `--threshold` (how dark a line is
-relative to the paper, default 2.0). A lighter pencil drawing needs a lower
-`--threshold`.
+The fill rules look for the largest ink shape as the cake, the shapes left of it
+as planets, and the shapes above the cake top as the candle and flame. For a
+different glyph, adjust those rules.
+
+`--stroke` widens the line before the fill (default 6). `--speckle` sets the
+smallest dot the line work keeps (default 40). A lighter pencil drawing needs a
+lower threshold in `crop_to_content`.
 
 Only Allage comes from a paper sketch. The icons for Timezone compare, RSE
-self-test, Coalitiestatengeneraal and ytsum are plain line drawings. Replace
-them the same way once the sketches are in this folder.
+self-test, Coalitiestatengeneraal and ytsum are plain line drawings, with a hand
+made `-flat.svg` counterpart. Replace them the same way once the sketches are in
+this folder.

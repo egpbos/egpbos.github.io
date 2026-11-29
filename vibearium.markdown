@@ -2,14 +2,17 @@
 layout: page
 title: Vibearium
 permalink: /vibearium/
-description: "Small tools and webapps Patrick Bos has built, with an icon for each one: Allage, Timezone compare, RSE self-test, Coalitiestatengeneraal and ytsum."
+description: "Small tools and webapps Patrick Bos has built, with a hand-drawn icon for each one: Allage, Timezone compare, RSE self-test, Coalitiestatengeneraal and ytsum."
 ---
 
-Small tools and webapps I have built, most of them to fix one annoyance I had. They are small, they do one thing, and each has its own icon.
+Small tools and webapps I have built, most of them to fix one annoyance I had. They are small, they do one thing, and each has its own drawing. Hover a card to see the coloured version of the drawing.
 
 <section class="vibearium-grid">
   <article class="vibearium-card">
-    <img class="vibearium-icon" src="/assets/vibearium/allage.svg" alt="" aria-hidden="true">
+    <div class="vibearium-figure">
+      <img src="/assets/vibearium/allage-drawing.webp" alt="Pencil drawing of a layered cake with one lit candle and two planets">
+      <img class="flat" src="/assets/vibearium/allage-flat.webp" alt="" aria-hidden="true">
+    </div>
     <div>
       <h3><a href="https://egpbos.nl/allage/">Allage</a></h3>
       <p>Adds up the ages of everyone in a group and finds the group age anniversaries. Handy for a shared birthday cake.</p>
@@ -18,7 +21,10 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
   </article>
 
   <article class="vibearium-card">
-    <img class="vibearium-icon" src="/assets/vibearium/timezone-compare.svg" alt="" aria-hidden="true">
+    <div class="vibearium-figure">
+      <img src="/assets/vibearium/timezone-compare.svg" alt="" aria-hidden="true">
+      <img class="flat" src="/assets/vibearium/timezone-compare-flat.svg" alt="" aria-hidden="true">
+    </div>
     <div>
       <h3><a href="https://egpbos.nl/timezone-compare/">Timezone compare</a></h3>
       <p>Shows what a time is in several time zones at once, so a meeting across countries does not land at 3 a.m. for someone.</p>
@@ -27,7 +33,10 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
   </article>
 
   <article class="vibearium-card">
-    <img class="vibearium-icon" src="/assets/vibearium/rse-selftest.svg" alt="" aria-hidden="true">
+    <div class="vibearium-figure">
+      <img src="/assets/vibearium/rse-selftest.svg" alt="" aria-hidden="true">
+      <img class="flat" src="/assets/vibearium/rse-selftest-flat.svg" alt="" aria-hidden="true">
+    </div>
     <div>
       <h3><a href="https://egpbos.nl/rseselftest/">RSE self-test</a></h3>
       <p>Asks whether you are already a research software engineer, and suggests what to work on next.</p>
@@ -36,7 +45,10 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
   </article>
 
   <article class="vibearium-card">
-    <img class="vibearium-icon" src="/assets/vibearium/coalitiestatengeneraal.svg" alt="" aria-hidden="true">
+    <div class="vibearium-figure">
+      <img src="/assets/vibearium/coalitiestatengeneraal.svg" alt="" aria-hidden="true">
+      <img class="flat" src="/assets/vibearium/coalitiestatengeneraal-flat.svg" alt="" aria-hidden="true">
+    </div>
     <div>
       <h3><a href="https://egpbos.nl/coalitiestatengeneraal/">Coalitiestatengeneraal</a></h3>
       <p>Works out which coalitions are possible for the Dutch parliament, with both chambers counted.</p>
@@ -45,7 +57,10 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
   </article>
 
   <article class="vibearium-card vibearium-card--wide">
-    <img class="vibearium-icon" src="/assets/vibearium/ytsum.svg" alt="" aria-hidden="true">
+    <div class="vibearium-figure">
+      <img src="/assets/vibearium/ytsum.svg" alt="" aria-hidden="true">
+      <img class="flat" src="/assets/vibearium/ytsum-flat.svg" alt="" aria-hidden="true">
+    </div>
     <div>
       <h3><a href="https://github.com/egpbos/ytsum">ytsum</a></h3>
       <p>Summarizes a YouTube video from its transcript: the short version, the main points, the topics, and how much of the video is filler. It runs on the command line, with a local model or Gemini.</p>
