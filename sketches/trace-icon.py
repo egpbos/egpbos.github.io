@@ -10,13 +10,13 @@ a 100 by 100 viewBox and ink colour INK.
 """
 
 import argparse
-import os
 import re
 import shutil
 import statistics
 import subprocess
 import tempfile
 from collections import deque
+from pathlib import Path
 
 from PIL import Image
 
@@ -27,9 +27,10 @@ def load_lines(path, width, threshold_std):
     """Return a 0/1 grid of the pencil lines."""
     im = Image.open(path).convert("L")
     im = im.resize((width, int(width * im.height / im.width)), Image.LANCZOS)
-    pixels = list(im.getdata())
+    px = im.load()
+    pixels = [px[x, y] for y in range(im.height) for x in range(im.width)]
     threshold = statistics.mean(pixels) - threshold_std * statistics.stdev(pixels)
-    return [[1 if im.getpixel((x, y)) < threshold else 0 for x in range(im.width)]
+    return [[1 if px[x, y] < threshold else 0 for x in range(im.width)]
             for y in range(im.height)]
 
 
@@ -111,14 +112,12 @@ def trace_svg(pbm_path):
     """Trace a PBM with potrace, in Docker."""
     if not shutil.which("docker"):
         raise SystemExit("docker is needed to run potrace")
-    work = tempfile.mkdtemp()
-    shutil.copy(pbm_path, os.path.join(work, "input.pbm"))
     subprocess.run(
-        ["docker", "run", "--rm", "-v", f"{work}:/work", "-w", "/work", "alpine:3.20",
+        ["docker", "run", "--rm", "-v", f"{pbm_path.parent}:/work", "-w", "/work", "alpine:3.20",
          "sh", "-c", "apk add -q potrace && potrace -s -o trace.svg -k 0.4 -a 1 input.pbm"],
         check=True,
     )
-    with open(os.path.join(work, "trace.svg")) as f:
+    with open(pbm_path.parent / "trace.svg") as f:
         return f.read()
 
 
@@ -141,17 +140,22 @@ def main():
     parser.add_argument("--width", type=int, default=1000, help="working resolution")
     parser.add_argument("--threshold", type=float, default=2.0,
                         help="how many standard deviations below the paper tone a line is")
-    parser.add_argument("--min-size", type=int, default=12, help="smallest speckle to keep")
+    parser.add_argument("--min-size", type=int, default=40, help="smallest dot to keep")
     parser.add_argument("--stroke", type=int, default=12, help="stroke dilation in pixels")
     args = parser.parse_args()
 
     lines = load_lines(args.source, args.width, args.threshold)
     lines = drop_speckle(lines, args.min_size)
     canvas = square_canvas(dilate(lines, args.stroke))
-    write_pbm(canvas, "trace.pbm")
+    work = Path(tempfile.mkdtemp())
+    try:
+        write_pbm(canvas, work / "input.pbm")
+        svg = icon_svg(trace_svg(work / "input.pbm"))
+    finally:
+        shutil.rmtree(work)
     with open(args.output, "w") as f:
-        f.write(icon_svg(trace_svg("trace.pbm")))
-    print(f"{args.output}: {len(canvas)}x{len(canvas)} drawing, {os.path.getsize(args.output)} bytes")
+        f.write(svg)
+    print(f"{args.output}: {len(canvas)}x{len(canvas)} drawing, {len(svg)} bytes")
 
 
 if __name__ == "__main__":

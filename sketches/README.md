@@ -32,6 +32,6 @@ it with potrace, and writes an SVG with a 100 by 100 viewBox in ink colour
 `#2b2b2b`.
 
 Tune the result with `--stroke` (line thickness, default 12), `--min-size`
-(smallest dot to keep, default 12), and `--threshold` (how dark a line is
+(smallest dot to keep, default 40), and `--threshold` (how dark a line is
 relative to the paper, default 2.0). A lighter pencil drawing needs a lower
 `--threshold`.
