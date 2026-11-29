@@ -6,3 +6,6 @@ vendor
 .bundle
 
 .vscode
+sketches/*.png
+sketches/*.jpg
+sketches/*.jpeg
