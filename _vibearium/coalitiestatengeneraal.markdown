@@ -9,6 +9,8 @@ alt: "Hand drawing of a circle split in two halves, 76 in the top half and 38 in
 description: "Works out which coalitions are possible for the Dutch parliament, with both chambers counted."
 tool_url: https://egpbos.nl/coalitiestatengeneraal/
 repo: egpbos/coalitiestatengeneraal
+screenshots:
+  - /assets/vibearium/coalitiestatengeneraal-screen.webp
 ---
 
 I wanted to try the WebAssembly build of Voila, which runs a Jupyter notebook in the browser without a server, which is just awesome technology that I hadn't had a good excuse to try out for.

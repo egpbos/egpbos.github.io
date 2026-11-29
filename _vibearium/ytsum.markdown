@@ -8,6 +8,8 @@ coloured: /assets/vibearium/ytsum-coloured.webp
 alt: "Hand drawing of a funnel with clickbait, filler and bla flowing in, and tl;dw below it"
 description: "Summarizes a YouTube video from its transcript: the short version, the main points, the topics, and how much of the video is filler. It runs on the command line, with a local model or Gemini."
 repo: egpbos/ytsum
+screenshots:
+  - /assets/vibearium/ytsum-screen.webp
 ---
 
 I like to watch tech and science news on YouTube.

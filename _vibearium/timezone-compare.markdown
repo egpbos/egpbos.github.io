@@ -9,6 +9,8 @@ alt: "Hand drawing of two clock faces, one labelled Paris and one labelled Acapu
 description: "Shows what a time is in several time zones at once, so a meeting across countries does not land at 3 a.m. for someone."
 tool_url: https://egpbos.nl/timezone-compare/
 repo: egpbos/timezone-compare
+screenshots:
+  - /assets/vibearium/timezone-compare-screen.webp
 ---
 
 When I started my current job, my agenda quickly filled up with cross-continental meetings from both the ALMA and PROTEUS collaborations.

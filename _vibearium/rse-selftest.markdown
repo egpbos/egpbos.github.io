@@ -9,6 +9,8 @@ alt: "Hand drawing of the line if coder and researcher, return, with a rocket"
 description: "Asks whether you are already a research software engineer, and suggests what to work on next."
 tool_url: https://egpbos.nl/rseselftest/
 repo: egpbos/rseselftest
+screenshots:
+  - /assets/vibearium/rse-selftest-screen.webp
 ---
 
 I wanted to introduce myself to my new colleagues at Kapteyn and explain to them what my job as an RSE actually is and why that matters to them.

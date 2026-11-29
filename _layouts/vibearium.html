@@ -28,7 +28,7 @@
           {% if page.screenshots %}
             <div class="vibearium-screenshots">
               {% for shot in page.screenshots %}
-                <img src="{{ shot }}" alt="{{ shot | split: '/' | last }}" loading="lazy">
+                <img src="{{ shot }}" alt="Screenshot of {{ page.title }}" loading="lazy">
               {% endfor %}
             </div>
           {% endif %}
