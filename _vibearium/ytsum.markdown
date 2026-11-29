@@ -26,5 +26,3 @@ story: "I like to watch tech and science news on YouTube. YouTube's recommendati
   <img src="{{ page.coloured }}" alt="The drawing redrawn in flat colour" width="180">
   <figcaption>The result, coloured by FLUX.2-klein-4B</figcaption>
 </figure>
-
-<p class="vibearium-links">{% include vibearium-links.html repo=page.repo slug=page.slug %}</p>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+
+  {%- include head.html -%}
+
+  <body>
+
+    {%- include header.html -%}
+
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="vibearium-post">
+          <header class="vibearium-header">
+            <img class="vibearium-drawing" src="{{ page.drawing }}" alt="{{ page.alt }}">
+            <div class="vibearium-headtext">
+              <h1 class="post-title">{{ page.title | escape }}</h1>
+              <p class="vibearium-summary">{{ page.description }}</p>
+              <p class="vibearium-meta">
+                {% include vibearium-links.html tool_url=page.tool_url repo=page.repo slug=page.slug %}
+              </p>
+            </div>
+            <img class="vibearium-coloured" src="{{ page.coloured }}" alt="The drawing redrawn in flat colour">
+          </header>
+          <hr>
+          <div class="vibearium-body">
+            {{ content }}
+          </div>
+          {% if page.screenshots %}
+            <div class="vibearium-screenshots">
+              {% for shot in page.screenshots %}
+                <img src="{{ shot }}" alt="{{ shot | split: '/' | last }}" loading="lazy">
+              {% endfor %}
+            </div>
+          {% endif %}
+        </article>
+      </div>
+    </main>
+
+    {%- include footer.html -%}
+
+    {%- include sub-footer.html -%}
+
+  </body>
+</html>

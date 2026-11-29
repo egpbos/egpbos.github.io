@@ -206,40 +206,56 @@
   font-size: 0.75rem;
 }
 
-/* Tool pages: the drawing floats top left, the coloured result bottom right. */
-.vibearium-drawing,
-.vibearium-result {
-  width: 180px;
-  margin: 0 0 1rem;
+/* Tool pages: drawing left, title and summary in the middle, result right. */
+.vibearium-header {
+  display: grid;
+  grid-template-columns: 150px 1fr 150px;
+  gap: 1rem;
+  align-items: center;
 }
 
-.vibearium-drawing {
-  float: left;
-  margin: 0 1rem 1rem 0;
-}
-
-.vibearium-result {
-  float: right;
-  margin: 1.5rem 0 1rem 1rem;
-}
-
-.vibearium-drawing img,
-.vibearium-result img {
+.vibearium-header img {
   width: 100%;
 }
 
-.vibearium-drawing figcaption,
-.vibearium-result figcaption {
-  color: #6b6b6b;
-  font-size: 0.75rem;
-  margin-top: 0.35rem;
+.vibearium-headtext h1 {
+  margin: 0;
 }
 
-.vibearium-links {
-  clear: both;
-  margin-top: 1rem;
-  font-size: 0.85rem;
+.vibearium-summary {
+  margin: 0.4rem 0 0;
   color: #6b6b6b;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.vibearium-post hr {
+  margin: 1.2rem 0;
+  border: 0;
+  border-top: 1px solid #e8e8e8;
+}
+
+.vibearium-meta {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: #6b6b6b;
+}
+
+.vibearium-screenshots img {
+  width: 100%;
+  margin: 1rem 0;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .vibearium-header {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vibearium-headtext {
+    grid-column: 1 / -1;
+  }
 }
 
 /* --- Narrow screens --- */
