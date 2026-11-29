@@ -60,7 +60,13 @@ jobs:
       - name: Lychee link check
         uses: lycheeverse/lychee-action@v2
         with:
-          args: "--verbose --no-progress --exclude \"^mailto:\" --accept \"200..=299,403,429,999\" --root-dir ${{ github.workspace }}/_site ${{ github.workspace }}/_site"
+          # Self-referencing URLs (sitemap entries, canonical tags, internal
+          # links) are remapped to the freshly built `_site` instead of being
+          # fetched from the live site: on the commit that adds a post, that
+          # post is not deployed yet, so checking it against egpbos.nl would
+          # always 404. The four project pages are remapped too, but they live
+          # in other repos under the same domain, so they are excluded.
+          args: "--verbose --no-progress --exclude \"^mailto:\" --exclude \"file:///github/workspace/_site/(allage|timezone-compare|rseselftest|coalitiestatengeneraal)\" --remap 'https://egpbos\\.nl(/.*) file:///${{ github.workspace }}/_site$1' --timeout 15 --max-retries 2 --accept \"200..=299,403,429,999\" --root-dir ${{ github.workspace }}/_site ${{ github.workspace }}/_site"
           output: lychee/out.md
           jobSummary: true
           fail: true

@@ -1,0 +1,38 @@
+name: Live link check
+
+# GitHub Pages is built and deployed by the platform's own
+# `pages-build-deployment` workflow, which lives outside this repo's workflow
+# graph, so it cannot be chained with `needs`. `workflow_run` is the supported
+# way to react to it: this job only starts once Pages has finished deploying,
+# which is when absolute `https://egpbos.nl/...` URLs actually exist.
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-link-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check the deployed site
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' }}
+    steps:
+      - name: Wait for CDN propagation
+        run: sleep 30
+
+      - name: Lychee live link check
+        run: |
+          docker run --rm lycheeverse/lychee:latest \
+            --verbose \
+            --no-progress \
+            --exclude "^mailto:" \
+            --timeout 15 \
+            --max-retries 2 \
+            --accept "200..=299,403,429,999" \
+            https://egpbos.nl/sitemap.xml
