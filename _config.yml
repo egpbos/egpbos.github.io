@@ -31,6 +31,7 @@ defaults:
 minima:
   nav_pages:
     - work.markdown
+    - vibearium.markdown
     - blog.markdown
     - about.markdown
   skin: classic

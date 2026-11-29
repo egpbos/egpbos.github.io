@@ -27,11 +27,14 @@ python3 sketches/trace-icon.py sketches/allage.png assets/vibearium/allage.svg
 ```
 
 The script needs Pillow and Docker. It thresholds the paper, drops speckle,
-widens the lines to marker thickness, centres the drawing in a square, traces
-it with potrace, and writes an SVG with a 100 by 100 viewBox in ink colour
-`#2b2b2b`.
+widens the lines to marker thickness, crops to the drawing, traces it with
+potrace, and writes an SVG in ink colour `#2b2b2b`.
 
-Tune the result with `--stroke` (line thickness, default 12), `--min-size`
-(smallest dot to keep, default 40), and `--threshold` (how dark a line is
+Tune the result with `--stroke` (line thickness, default 6), `--min-size`
+(smallest dot to keep, default 25), and `--threshold` (how dark a line is
 relative to the paper, default 2.0). A lighter pencil drawing needs a lower
 `--threshold`.
+
+Only Allage comes from a paper sketch. The icons for Timezone compare, RSE
+self-test, Coalitiestatengeneraal and ytsum are plain line drawings. Replace
+them the same way once the sketches are in this folder.

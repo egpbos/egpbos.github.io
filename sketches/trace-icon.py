@@ -76,33 +76,28 @@ def dilate(grid, radius):
     return out
 
 
-def square_canvas(grid):
-    """Crop to the drawing and centre it in a square canvas."""
+def crop_to_content(grid, pad):
+    """Crop the grid to the drawing, with pad pixels of margin."""
     height, width = len(grid), len(grid[0])
     xs = [x for y in range(height) for x in range(width) if grid[y][x]]
     ys = [y for y in range(height) for x in range(width) if grid[y][x]]
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    side = max(x1 - x0, y1 - y0) + 20
-    offx = (side - (x1 - x0 + 1)) // 2
-    offy = (side - (y1 - y0 + 1)) // 2
-    canvas = [[0] * side for _ in range(side)]
-    for y in range(y0, y1 + 1):
-        for x in range(x0, x1 + 1):
-            if grid[y][x]:
-                canvas[offy + y - y0][offx + x - x0] = 1
-    return canvas
+    x0, x1, y0, y1 = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(width - 1, x1), min(height - 1, y1)
+    return [[grid[y][x] for x in range(x0, x1 + 1)] for y in range(y0, y1 + 1)]
 
 
 def write_pbm(canvas, path):
-    side = len(canvas)
+    height = len(canvas)
+    width = len(canvas[0])
     with open(path, "wb") as f:
-        f.write(b"P4\n%d %d\n" % (side, side))
-        for y in range(side):
+        f.write(b"P4\n%d %d\n" % (width, height))
+        for y in range(height):
             row = bytearray()
-            for x in range(0, side, 8):
+            for x in range(0, width, 8):
                 byte = 0
                 for i in range(8):
-                    if x + i < side and canvas[y][x + i]:
+                    if x + i < width and canvas[y][x + i]:
                         byte |= 1 << (7 - i)
                 row.append(byte)
             f.write(bytes(row))
@@ -122,13 +117,14 @@ def trace_svg(pbm_path):
 
 
 def icon_svg(potrace_svg):
-    """Rewrite the potrace output as a 100 by 100 icon in ink colour."""
-    side = float(re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', potrace_svg).group(1))
+    """Rewrite the potrace output as an icon in ink colour, keeping the aspect."""
+    box = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', potrace_svg)
+    transform = re.search(r'<g transform="([^"]+)"', potrace_svg).group(1)
     body = potrace_svg.split("<g transform=")[1].split(">", 1)[1].split("</g>")[0]
     paths = re.findall(r'<path[^>]*?d="([^"]+)"', body.replace("\n", " "))
-    scale = 10.0 / side
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="{INK}">\n'
-            f'<g transform="translate(0,100) scale({scale:.6f},{-scale:.6f})">\n'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {box.group(1)} {box.group(2)}" '
+            f'fill="{INK}">\n'
+            f'<g transform="{transform}">\n'
             + "\n".join(f'<path d="{d}"/>' for d in paths)
             + "\n</g>\n</svg>\n")
 
@@ -140,13 +136,14 @@ def main():
     parser.add_argument("--width", type=int, default=1000, help="working resolution")
     parser.add_argument("--threshold", type=float, default=2.0,
                         help="how many standard deviations below the paper tone a line is")
-    parser.add_argument("--min-size", type=int, default=40, help="smallest dot to keep")
-    parser.add_argument("--stroke", type=int, default=12, help="stroke dilation in pixels")
+    parser.add_argument("--min-size", type=int, default=25, help="smallest speckle to keep")
+    parser.add_argument("--stroke", type=int, default=6, help="stroke dilation in pixels")
+    parser.add_argument("--pad", type=int, default=10, help="margin around the drawing")
     args = parser.parse_args()
 
     lines = load_lines(args.source, args.width, args.threshold)
     lines = drop_speckle(lines, args.min_size)
-    canvas = square_canvas(dilate(lines, args.stroke))
+    canvas = crop_to_content(dilate(lines, args.stroke), args.pad)
     work = Path(tempfile.mkdtemp())
     try:
         write_pbm(canvas, work / "input.pbm")
@@ -155,7 +152,7 @@ def main():
         shutil.rmtree(work)
     with open(args.output, "w") as f:
         f.write(svg)
-    print(f"{args.output}: {len(canvas)}x{len(canvas)} drawing, {len(svg)} bytes")
+    print(f"{args.output}: {len(canvas[0])}x{len(canvas)} drawing, {len(svg)} bytes")
 
 
 if __name__ == "__main__":
