@@ -7,7 +7,7 @@
   repo: egpbos/allage
   alt: "Pencil drawing of a layered cake with one lit candle and two planets"
   description: "Adds up the ages of everyone in a group and finds the group age anniversaries. Handy for a shared birthday cake."
-  context: ""
+  context: "My wife noticed that the ages of us and our kids added up to exactly 100 years on a holiday. I generalized the idea until it lost all meaning, then generalized it some more, so any group of people can find an anniversary on any day they like, as long as they are not tied to Earth."
 
 - slug: timezone-compare
   name: Timezone compare
@@ -15,7 +15,7 @@
   repo: egpbos/timezone-compare
   alt: "Hand drawing of two clock faces, one labelled Paris and one labelled Acapulco, with a step line of the year below"
   description: "Shows what a time is in several time zones at once, so a meeting across countries does not land at 3 a.m. for someone."
-  context: ""
+  context: "My new job filled my agenda with cross-continental meetings for the ALMA and PROTEUS collaborations. Shifting a meeting time became a regular conversation, and my puny human working memory could not keep track of it. This tool shows the whole situation at once."
 
 - slug: rse-selftest
   name: RSE self-test
@@ -23,7 +23,7 @@
   repo: egpbos/rseselftest
   alt: "Hand drawing of the line if coder and researcher, return, with a rocket"
   description: "Asks whether you are already a research software engineer, and suggests what to work on next."
-  context: ""
+  context: "I wanted to introduce myself to my new colleagues at Kapteyn and explain what an RSE does and why it matters to them. Astronomers are often RSEs themselves. The self-test makes that visible. I made a tool instead of a poll, because Mentimeter would not let me ask multiple questions."
 
 - slug: coalitiestatengeneraal
   name: Coalitiestatengeneraal
@@ -31,7 +31,7 @@
   repo: egpbos/coalitiestatengeneraal
   alt: "Hand drawing of a circle split in two halves, 76 in the top half and 38 in the bottom half"
   description: "Works out which coalitions are possible for the Dutch parliament, with both chambers counted."
-  context: "I wanted to try the WebAssembly build of Voila, which runs a Jupyter notebook in the browser without a server. The coalition calculation is small enough for that."
+  context: "I wanted to try the WebAssembly build of Voila, which runs a Jupyter notebook in the browser without a server. That is awesome technology, and I had no good excuse to try it. Then the elections came, and the usual irk returned: no journalist who looks at the polls considers that we have two houses, and a majority in one house is pointless without a majority in the other. The elections for the two houses are never at the same time, so that matters. One plus one equals two."
 
 - slug: ytsum
   name: ytsum
@@ -39,4 +39,4 @@
   alt: "Hand drawing of a funnel with clickbait, filler and bla flowing in, and tl;dw below it"
   description: "Summarizes a YouTube video from its transcript: the short version, the main points, the topics, and how much of the video is filler. It runs on the command line, with a local model or Gemini."
   wide: true
-  context: ""
+  context: "I watch tech and science news on YouTube, and the recommendation engine serves me the same news twenty times from different creators. Most of those videos follow one pattern: a fake breaking headline, filler at the start, eighty percent of the time spent on context, and then a diluted version of the clickbait title. I set out to build my own feed portal that filters all of that. The part that actually helps is the summarizer, which drops the filler and gives me the information. It is not meant to rob creators of viewers or income, and I still watch the good content. For the rest, this tool saves me time."
