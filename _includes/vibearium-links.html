@@ -1,0 +1,11 @@
+{% if include.tool_url %}<a href="{{ include.tool_url }}">Open</a> &middot; {% endif %}<a href="https://github.com/{{ include.repo }}">Source</a> &middot;
+{% assign dates = site.data.dates[include.slug] %}
+{% if dates %}
+  {% assign first_month = dates.first | date: "%Y-%m" %}
+  {% assign last_month = dates.last | date: "%Y-%m" %}
+  {% if first_month == last_month %}
+    {{ dates.last | date: "%B %Y" }}
+  {% else %}
+    since {{ dates.first | date: "%B %Y" }}, updated {{ dates.last | date: "%B %Y" }}
+  {% endif %}
+{% endif %}

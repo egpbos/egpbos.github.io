@@ -15,6 +15,12 @@ plugins:
 
 remote_theme: jekyll/minima
 
+# One page per Vibearium tool, at /vibearium/<file-name>/
+collections:
+  vibearium:
+    output: true
+    permalink: /vibearium/:title/
+
 # Default front matter values. Pages and posts without their own `image`
 # inherit this site-wide Open Graph image (used by jekyll-seo-tag).
 defaults:
