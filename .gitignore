@@ -6,6 +6,7 @@ vendor
 .bundle
 
 .vscode
+.DS_Store
 sketches/*.png
 sketches/*.jpg
 sketches/*.jpeg
