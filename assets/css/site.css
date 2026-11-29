@@ -126,6 +126,35 @@
   grid-template-columns: 1fr;
 }
 
+/* --- Vibearium rows --- */
+
+/* The icon column stays in place even before every glyph is drawn, so the
+   descriptions stay aligned. */
+.vibearium {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.25rem 0;
+}
+
+.vibearium-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.vibearium-icon {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.vibearium-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
 /* --- Narrow screens --- */
 
 @media (max-width: 600px) {

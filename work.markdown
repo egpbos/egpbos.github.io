@@ -79,13 +79,40 @@ Selected projects and tools I have built or worked on. The [About](/about/) page
 
 ## Vibearium
 
-Small tools and webapps I have built recently, mostly with a lot of AI assistance. The webapps are deployed on GitHub Pages.
+Small tools and webapps I have built recently, mostly with a lot of AI assistance. The webapps are deployed on GitHub Pages. The icons are hand-drawn sketches of the tools, traced into SVG.
 
-- **[Allage](https://egpbos.nl/allage/)** adds up the ages of everyone in a group and finds group age anniversaries. [Source](https://github.com/egpbos/allage)
-- **[Timezone compare](https://egpbos.nl/timezone-compare/)** helps plan meetings across time zones. [Source](https://github.com/egpbos/timezone-compare)
-- **[RSE self-test](https://egpbos.nl/rseselftest/)** asks whether you are already a research software engineer and suggests what to do next. [Source](https://github.com/egpbos/rseselftest)
-- **[Coalitiestatengeneraal](https://egpbos.nl/coalitiestatengeneraal/)** checks possible coalitions for the Dutch parliament, including both chambers. [Source](https://github.com/egpbos/coalitiestatengeneraal)
-- **[ytsum](https://github.com/egpbos/ytsum)** summarizes a YouTube video from its transcript: the short version, the main points, the topics, and how much of the video is filler. It runs on the command line, with a local model or Gemini.
+<div class="vibearium">
+  <div class="vibearium-item">
+    <img class="vibearium-icon" src="/assets/vibearium/allage.svg" alt="" aria-hidden="true">
+    <div>
+      <p><a href="https://egpbos.nl/allage/">Allage</a> adds up the ages of everyone in a group and finds group age anniversaries. <a href="https://github.com/egpbos/allage">Source</a></p>
+    </div>
+  </div>
+  <div class="vibearium-item">
+    <span class="vibearium-icon"></span>
+    <div>
+      <p><a href="https://egpbos.nl/timezone-compare/">Timezone compare</a> helps plan meetings across time zones. <a href="https://github.com/egpbos/timezone-compare">Source</a></p>
+    </div>
+  </div>
+  <div class="vibearium-item">
+    <span class="vibearium-icon"></span>
+    <div>
+      <p><a href="https://egpbos.nl/rseselftest/">RSE self-test</a> asks whether you are already a research software engineer and suggests what to do next. <a href="https://github.com/egpbos/rseselftest">Source</a></p>
+    </div>
+  </div>
+  <div class="vibearium-item">
+    <span class="vibearium-icon"></span>
+    <div>
+      <p><a href="https://egpbos.nl/coalitiestatengeneraal/">Coalitiestatengeneraal</a> checks possible coalitions for the Dutch parliament, including both chambers. <a href="https://github.com/egpbos/coalitiestatengeneraal">Source</a></p>
+    </div>
+  </div>
+  <div class="vibearium-item">
+    <span class="vibearium-icon"></span>
+    <div>
+      <p><a href="https://github.com/egpbos/ytsum">ytsum</a> summarizes a YouTube video from its transcript: the short version, the main points, the topics, and how much of the video is filler. It runs on the command line, with a local model or Gemini.</p>
+    </div>
+  </div>
+</div>
 
 ## Publications
 
