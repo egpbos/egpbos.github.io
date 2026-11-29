@@ -11,6 +11,8 @@ Since AI did most of the coding work, I drew the illustrations. The colorized ve
 
 Some of these repos have no licence yet. If you want to reuse one, open an issue in the repo and I will probably add an open source licence.
 
+<p class="vibearium-hint">Click titles for more.</p>
+
 <section class="vibearium-grid">
   {% assign tools = site.vibearium | sort: 'order' %}
   {% for tool in tools %}
@@ -24,7 +26,6 @@ Some of these repos have no licence yet. If you want to reuse one, open an issue
         <p>{{ tool.description }}</p>
         <p class="credit">
           {% include vibearium-links.html tool_url=tool.tool_url repo=tool.repo slug=tool.slug %}
-          <a href="{{ tool.url }}">The story</a>
         </p>
       </div>
     </article>

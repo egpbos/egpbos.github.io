@@ -129,6 +129,12 @@
 /* --- Vibearium cards --- */
 
 /* One card per tool: the drawing on the left, the description on the right. */
+.vibearium-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: #6b6b6b;
+}
+
 .vibearium-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
