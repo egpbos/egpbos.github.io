@@ -7,9 +7,9 @@ description: "Small tools and webapps Patrick Bos has vibe-coded, with a hand-dr
 
 Small tools and webapps I ~~built with a lot of AI assistance~~ vibe-coded, most of them to fix one annoyance I had.
 
-Since AI did most of the coding work, I drew the illustrations. The colorized versions are made using FLUX.2-klein-4B. This page itself was also completely vibe-coded.
+Since AI did most of the coding work, I felt I had to contribute something as well, so I drew the illustrations. The colorized versions are made using FLUX.2-klein-4B.
 
-Some of these repos have no licence yet. If you want to reuse one, open an issue in the repo and I will probably add an open source licence.
+Some of these repos have no licence yet. If you want to reuse something, open an issue in the repo and I will add an open source licence.
 
 <section class="vibearium-grid">
   {% for tool in site.data.vibearium %}
