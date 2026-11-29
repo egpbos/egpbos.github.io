@@ -46,7 +46,7 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
 
   <article class="vibearium-card">
     <div class="vibearium-figure">
-      <img src="/assets/vibearium/coalitiestatengeneraal-drawing.webp" alt="Hand drawing of a circle split in two halves, 46 in the top half and 38 in the bottom half">
+      <img src="/assets/vibearium/coalitiestatengeneraal-drawing.webp" alt="Hand drawing of a circle split in two halves, 76 in the top half and 38 in the bottom half">
       <img class="coloured" src="/assets/vibearium/coalitiestatengeneraal-coloured.webp" alt="" aria-hidden="true">
     </div>
     <div>
@@ -58,7 +58,7 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
 
   <article class="vibearium-card vibearium-card--wide">
     <div class="vibearium-figure">
-      <img src="/assets/vibearium/ytsum-drawing.webp" alt="Hand drawing of a funnel with clickbait and filler flowing in, and tl;dw below it">
+      <img src="/assets/vibearium/ytsum-drawing.webp" alt="Hand drawing of a funnel with clickbait, filler and bla flowing in, and tl;dw below it">
       <img class="coloured" src="/assets/vibearium/ytsum-coloured.webp" alt="" aria-hidden="true">
     </div>
     <div>

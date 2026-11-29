@@ -15,7 +15,7 @@ committed to git.
 | `allage.png` | a layered cake with a lit candle, two planets near the flame |
 | `timezonecompare.png` | two clock faces, labelled Paris and Acapulco, with a step line of the year below |
 | `rseselftest.png` | the line `if coder && researcher: return "rocket"` |
-| `coalitiestatengeneraal.png` | a circle split in two halves, 46 on top, 38 below |
+| `coalitiestatengeneraal.png` | a circle split in two halves, 76 on top, 38 below |
 | `ytsum.png` | a funnel with clickbait, filler and bla flowing in, tl;dw below |
 
 ## Cleaning a sketch
@@ -25,10 +25,11 @@ python3 sketches/clean-sketch.py sketches/ytsum.png \
     assets/vibearium/ytsum-drawing.webp --crop 20,10,1051,1220
 ```
 
-The script needs Pillow. It removes the paper tone, squares the canvas, drops
-speckle and marks wider than a pencil line, and darkens the line. Pass `--crop`
-when the photo has part of another page in the corner. `--thick` sets the widest
-mark to keep (default 15), `--speckle` the smallest dot to keep (default 40).
+The script needs Pillow. It removes the paper tone, drops marks much wider than
+a pencil line, crops to the drawing, and squares the canvas. The pencil line
+itself stays as you drew it. Pass `--crop` when the photo has part of another
+page in the corner. `--thick` sets the widest mark to keep (default 15). Lower
+it to 0 when the drawing has broad strokes you want to keep.
 
 ## The coloured version
 

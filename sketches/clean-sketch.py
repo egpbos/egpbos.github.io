@@ -5,16 +5,15 @@ Usage:
     python3 sketches/clean-sketch.py sketches/ytsum.png \
         assets/vibearium/ytsum-drawing.webp --crop 20,10,1051,1220
 
-The script needs Pillow. It removes the paper tone, crops to the drawing,
-squares the canvas, drops speckle and marks wider than a pencil line, and
-darkens the line. Pass --crop when the photo has part of another page in the
-corner. --thick sets the widest mark to keep (default 15), --speckle the
-smallest dot to keep (default 40). Lower --thick when the drawing has broad
-strokes.
+The script keeps the pencil line as it is. It removes the uneven paper tone,
+drops marks much wider than a pencil line, crops to the drawing and squares the
+canvas. Needs Pillow. Pass --crop when the photo has part of another page in
+the corner. Lower --thick when the drawing has broad strokes that you want to
+keep.
 """
 
 import argparse
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 
 
 def flatten_paper(image):
@@ -38,7 +37,7 @@ def remove_wide_marks(canvas, width):
     """
     if width <= 1:
         return canvas
-    ink = canvas.point(lambda p: 255 if p < 200 else 0)
+    ink = canvas.point(lambda p: 255 if p < 215 else 0)
     wide = ink.filter(ImageFilter.MinFilter(width)).filter(ImageFilter.MaxFilter(width))
     src = wide.load()
     out = canvas.copy()
@@ -46,49 +45,6 @@ def remove_wide_marks(canvas, width):
     for y in range(canvas.height):
         for x in range(canvas.width):
             if src[x, y] > 128:
-                dst[x, y] = 255
-    return out
-
-
-def clean_line(canvas):
-    """Drop the paper noise, thicken the pencil line, darken it to ink."""
-    ink = canvas.filter(ImageFilter.MinFilter(5))
-    return ink.point(lambda p: 255 if p >= 200 else int(p * 0.55))
-
-
-def components(mask, width, height):
-    """Return the connected ink components of a boolean mask, 8-way."""
-    seen = [[False] * width for _ in range(height)]
-    out = []
-    for y in range(height):
-        for x in range(width):
-            if mask[y][x] and not seen[y][x]:
-                stack = [(x, y)]
-                seen[y][x] = True
-                comp = []
-                while stack:
-                    cx, cy = stack.pop()
-                    comp.append((cx, cy))
-                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
-                        nx, ny = cx + dx, cy + dy
-                        if 0 <= nx < width and 0 <= ny < height and mask[ny][nx] and not seen[ny][nx]:
-                            seen[ny][nx] = True
-                            stack.append((nx, ny))
-                out.append(comp)
-    return out
-
-
-def remove_speckle(canvas, min_size):
-    """Drop ink dots smaller than min_size pixels."""
-    if min_size <= 0:
-        return canvas
-    px = canvas.load()
-    mask = [[px[x, y] < 200 for x in range(canvas.width)] for y in range(canvas.height)]
-    out = canvas.copy()
-    dst = out.load()
-    for comp in components(mask, canvas.width, canvas.height):
-        if len(comp) < min_size:
-            for x, y in comp:
                 dst[x, y] = 255
     return out
 
@@ -114,7 +70,6 @@ def main():
     parser.add_argument("output", help="webp of the drawing")
     parser.add_argument("--crop", help="keep only x0,y0,x1,y1 of the source photo")
     parser.add_argument("--thick", type=int, default=15, help="widest mark to keep in the line work")
-    parser.add_argument("--speckle", type=int, default=40, help="smallest ink dot to keep")
     parser.add_argument("--width", type=int, default=1000, help="working resolution")
     parser.add_argument("--size", type=int, default=360, help="output size in pixels")
     args = parser.parse_args()
@@ -123,9 +78,9 @@ def main():
     if args.crop:
         image = image.crop(tuple(int(v) for v in args.crop.split(",")))
     image = image.resize((args.width, int(args.width * image.height / image.width)), Image.LANCZOS)
-    flat = remove_speckle(remove_wide_marks(flatten_paper(image), args.thick), args.speckle)
-    drawing = clean_line(crop_to_content(flat, 200, 14))
-    drawing.convert("RGB").resize((args.size, args.size), Image.LANCZOS).save(args.output, "WEBP", quality=80)
+    flat = remove_wide_marks(flatten_paper(image), args.thick)
+    drawing = ImageOps.autocontrast(crop_to_content(flat, 215, 12), cutoff=1)
+    drawing.convert("RGB").resize((args.size, args.size), Image.LANCZOS).save(args.output, "WEBP", quality=82)
     print(f"{args.output}: {args.size}x{args.size}")
 
 
