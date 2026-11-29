@@ -91,6 +91,8 @@ Small tools and webapps I have built recently, mostly with a lot of AI assistanc
 
 My research papers are easiest to browse on [arXiv](https://arxiv.org/search/?searchtype=author&query=Bos%2C%20E%20G%20P), [Google Scholar](https://scholar.google.com/citations?user=3Le2IcUAAAAJ), [dblp](https://dblp.org/pers/hd/b/Bos:E=_G=_Patrick) or [ADS](https://ui.adsabs.harvard.edu/search/q=author%3A%22Bos%2C%20E%20G%20P%22). My study of dark energy and cosmic voids also led to a [New Scientist article](https://web.archive.org/web/20221206144504/https://www.newscientist.com/article/mg21628924-100-dark-energy-hints-hidden-in-cosmic-voids/).
 
+Not everything I have written is a paper. The [NLeSC guide](https://doi.org/10.5281/zenodo.16538332), the [NLeSC Python template](https://doi.org/10.5281/zenodo.4734210) and the EVERSE report [Good practices for research software development (D2.2)](https://doi.org/10.5281/zenodo.17241347) are reports and releases with a DOI of their own. The full list is on [Zenodo](https://zenodo.org/search?q=creators.orcid%3A0000-0002-6033-960X), linked to my [ORCID](https://orcid.org/0000-0002-6033-960X).
+
 My [dissertation](https://research.rug.nl/en/publications/clusters-voids-and-reconstructions-of-the-cosmic-web/), on cosmic voids as a probe of dark energy, is available from the University of Groningen. [This interview](https://web.archive.org/web/20240302043230/https://www.rug.nl/sciencelinx/nieuws/2016/11/20161129_bos) gives a good summary of it, and the [LaTeX template I used for the thesis](https://github.com/egpbos/rug_phd_thesis_template) is on GitHub.
 
 For the full list of projects and roles, see my [CV](/files/CV_Patrick_Bos_20250324.pdf).
