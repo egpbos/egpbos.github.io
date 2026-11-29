@@ -44,7 +44,7 @@ Selected projects and tools I have built or worked on. The [About](/about/) page
   <div class="project-row project-row--text">
     <div>
       <h3><a href="https://research-software-directory.org/persons/cbd546a2-5bdf-423b-8a29-b2d53720792e/projects">Research software quality</a></h3>
-      <p>I led software quality at the Netherlands eScience Center as Technology Lead: the <a href="https://guide.esciencecenter.nl/">NLeSC guide</a>, the <a href="https://github.com/NLeSC/python-template">NLeSC Python template</a>, and technical choices in many research projects.</p>
+      <p>I led software quality at the Netherlands eScience Center as Technology Lead: the <a href="https://guide.esciencecenter.nl/">NLeSC guide</a>, the <a href="https://github.com/NLeSC/python-template">NLeSC Python template</a>, and technical choices in many research projects. I also advised on the use of generative AI there, including the <a href="https://doi.org/10.5281/zenodo.23742808">policy on responsible use of generative AI</a>.</p>
       <div class="credit">I co-led the work package on best practices of the EU project <a href="https://everse.software/workpackages/02_best_practices/">EVERSE</a>, which made the <a href="https://everse.software/RSQKit/">Research Software Quality Kit</a>. As a member of the <a href="https://eosc.eu/opportunity-area-exp/oa7-research-software">EOSC expert group on research software</a>, I continue that work today.</div>
     </div>
   </div>
