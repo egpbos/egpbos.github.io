@@ -22,8 +22,8 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
 
   <article class="vibearium-card">
     <div class="vibearium-figure">
-      <img src="/assets/vibearium/timezone-compare.svg" alt="" aria-hidden="true">
-      <img class="coloured" src="/assets/vibearium/timezone-compare-coloured.svg" alt="" aria-hidden="true">
+      <img src="/assets/vibearium/timezone-compare-drawing.webp" alt="Hand drawing of two clock faces, one labelled Paris and one labelled Acapulco, with a step line of the year below">
+      <img class="coloured" src="/assets/vibearium/timezone-compare-coloured.webp" alt="" aria-hidden="true">
     </div>
     <div>
       <h3><a href="https://egpbos.nl/timezone-compare/">Timezone compare</a></h3>
@@ -34,8 +34,8 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
 
   <article class="vibearium-card">
     <div class="vibearium-figure">
-      <img src="/assets/vibearium/rse-selftest.svg" alt="" aria-hidden="true">
-      <img class="coloured" src="/assets/vibearium/rse-selftest-coloured.svg" alt="" aria-hidden="true">
+      <img src="/assets/vibearium/rse-selftest-drawing.webp" alt="Hand drawing of the line if coder and researcher, return, with a rocket">
+      <img class="coloured" src="/assets/vibearium/rse-selftest-coloured.webp" alt="" aria-hidden="true">
     </div>
     <div>
       <h3><a href="https://egpbos.nl/rseselftest/">RSE self-test</a></h3>
@@ -46,8 +46,8 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
 
   <article class="vibearium-card">
     <div class="vibearium-figure">
-      <img src="/assets/vibearium/coalitiestatengeneraal.svg" alt="" aria-hidden="true">
-      <img class="coloured" src="/assets/vibearium/coalitiestatengeneraal-coloured.svg" alt="" aria-hidden="true">
+      <img src="/assets/vibearium/coalitiestatengeneraal-drawing.webp" alt="Hand drawing of a circle split in two halves, 46 in the top half and 38 in the bottom half">
+      <img class="coloured" src="/assets/vibearium/coalitiestatengeneraal-coloured.webp" alt="" aria-hidden="true">
     </div>
     <div>
       <h3><a href="https://egpbos.nl/coalitiestatengeneraal/">Coalitiestatengeneraal</a></h3>
@@ -58,8 +58,8 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
 
   <article class="vibearium-card vibearium-card--wide">
     <div class="vibearium-figure">
-      <img src="/assets/vibearium/ytsum.svg" alt="" aria-hidden="true">
-      <img class="coloured" src="/assets/vibearium/ytsum-coloured.svg" alt="" aria-hidden="true">
+      <img src="/assets/vibearium/ytsum-drawing.webp" alt="Hand drawing of a funnel with clickbait and filler flowing in, and tl;dw below it">
+      <img class="coloured" src="/assets/vibearium/ytsum-coloured.webp" alt="" aria-hidden="true">
     </div>
     <div>
       <h3><a href="https://github.com/egpbos/ytsum">ytsum</a></h3>

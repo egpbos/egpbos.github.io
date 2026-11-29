@@ -1,60 +1,46 @@
 # Vibearium glyph sketches
 
 These are the source drawings for the Vibearium icons. Each sketch gives two
-icons in `assets/vibearium/`: the drawing itself, and a flat-colour version that
+icons in `assets/vibearium/`: the drawing itself, and a coloured version that
 shows when you hover the card.
 
-Draw one glyph per tool. Black marker on white paper, roughly 5 cm square. One
-stroke per shape. No shading, no fill, no text.
+Draw one glyph per tool. Pencil or marker on white paper. No shading, no fill.
 
 Photograph each drawing flat and in good light. Save as PNG, at least 600 px
-wide. Put the file in this folder with the name below.
+wide. Put the file in this folder with the name below. The photos are not
+committed to git.
 
 | file | glyph |
 |---|---|
-| `allage.png` | a cake with a candle, planets orbiting the flame |
-| `timezone-compare.png` | two clock faces side by side |
-| `rse-selftest.png` | a gauge with a needle |
-| `coalitiestatengeneraal.png` | a half circle of seats, like a parliament |
-| `ytsum.png` | a play triangle above three short lines |
+| `allage.png` | a layered cake with a lit candle, two planets near the flame |
+| `timezonecompare.png` | two clock faces, labelled Paris and Acapulco, with a step line of the year below |
+| `rseselftest.png` | the line `if coder && researcher: return "rocket"` |
+| `coalitiestatengeneraal.png` | a circle split in two halves, 46 on top, 38 below |
+| `ytsum.png` | a funnel with clickbait, filler and bla flowing in, tl;dw below |
 
-## Tracing a sketch
+## Cleaning a sketch
 
 ```
-python3 sketches/flat-colour.py sketches/allage.png \
-    assets/vibearium/allage-drawing.webp assets/vibearium/allage-flat.webp
+python3 sketches/clean-sketch.py sketches/ytsum.png \
+    assets/vibearium/ytsum-drawing.webp --crop 20,10,1051,1220
 ```
 
-The script needs Pillow. It removes the paper tone, crops to the drawing, and
-writes both webp files at 360 px. The drawing gets a clean white paper and a
-darkened pencil line. The flat version fills the closed shapes in the line work
-with the palette in the script: cream and peach for the cake, teal for the
-planets, ochre for the flame.
+The script needs Pillow. It removes the paper tone, squares the canvas, drops
+speckle and marks wider than a pencil line, and darkens the line. Pass `--crop`
+when the photo has part of another page in the corner. `--thick` sets the widest
+mark to keep (default 15), `--speckle` the smallest dot to keep (default 40).
 
-The fill rules look for the largest ink shape as the cake, the shapes left of it
-as planets, and the shapes above the cake top as the candle and flame. For a
-different glyph, adjust those rules.
+## The coloured version
 
-`--stroke` widens the line before the fill (default 6). `--speckle` sets the
-smallest dot the line work keeps (default 40). A lighter pencil drawing needs a
-lower threshold in `crop_to_content`.
+The hover image is the drawing redrawn in flat colour by a local model. The
+setup is in `~/code/local-image-gen`: `mflux` with FLUX.2 Klein 4B, and the
+script `coloured.sh`, which runs all five glyphs. One glyph takes about 20
+seconds.
 
-## The two coloured versions
+Name every element and its count in the prompt. A short prompt makes the model
+invent extra shapes. Save the result as `assets/vibearium/<glyph>-coloured.webp`
+at 360 px:
 
-The hover image of a card is the coloured version of the drawing. Two routes
-produce it:
-
-- `flat-colour.py`, described above. It fills the shapes in the line work with
-  flat colour. Fast, no model needed.
-- The local model setup in `~/code/local-image-gen`. It redraws the drawing in
-  flat colour from the drawing itself, and takes about 30 seconds per image on
-  this machine.
-
-Both write to `assets/vibearium/<glyph>-coloured.webp` or
-`assets/vibearium/<glyph>-coloured.svg`. Allage uses the model version. The
-other four use the flat fill of the line drawings.
-
-Only Allage comes from a paper sketch. The icons for Timezone compare, RSE
-self-test, Coalitiestatengeneraal and ytsum are plain line drawings, with a hand
-made `-coloured.svg` counterpart. Replace them the same way once the sketches are
-in this folder.
+```
+python3 -c "from PIL import Image; im = Image.open('ytsum-coloured.png').convert('RGB'); im.thumbnail((360, 360), Image.LANCZOS); im.save('assets/vibearium/ytsum-coloured.webp', 'WEBP', quality=82)"
+```
