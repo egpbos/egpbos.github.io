@@ -5,68 +5,43 @@ permalink: /vibearium/
 description: "Small tools and webapps Patrick Bos has vibe-coded, with a hand-drawn icon for each one: Allage, Timezone compare, RSE self-test, Coalitiestatengeneraal and ytsum."
 ---
 
-Small tools and webapps I ~built with a lot of AI assistance~ vibe-coded, most of them to fix one annoyance I had.
+Small tools and webapps I ~~built with a lot of AI assistance~~ vibe-coded, most of them to fix one annoyance I had.
 
 Since AI did most of the coding work, I drew the illustrations. The colorized versions are made using FLUX.2-klein-4B. This page itself was also completely vibe-coded.
 
+Some of these repos have no licence yet. If you want to reuse one, open an issue in the repo and I will probably add an open source licence.
+
 <section class="vibearium-grid">
-  <article class="vibearium-card">
-    <div class="vibearium-figure">
-      <img src="/assets/vibearium/allage-drawing.webp" alt="Pencil drawing of a layered cake with one lit candle and two planets">
-      <img class="coloured" src="/assets/vibearium/allage-coloured.webp" alt="" aria-hidden="true">
-    </div>
-    <div>
-      <h3><a href="https://egpbos.nl/allage/">Allage</a></h3>
-      <p>Adds up the ages of everyone in a group and finds the group age anniversaries. Handy for a shared birthday cake.</p>
-      <p class="credit"><a href="https://egpbos.nl/allage/">Open</a> &middot; <a href="https://github.com/egpbos/allage">Source</a></p>
-    </div>
-  </article>
-
-  <article class="vibearium-card">
-    <div class="vibearium-figure">
-      <img src="/assets/vibearium/timezone-compare-drawing.webp" alt="Hand drawing of two clock faces, one labelled Paris and one labelled Acapulco, with a step line of the year below">
-      <img class="coloured" src="/assets/vibearium/timezone-compare-coloured.webp" alt="" aria-hidden="true">
-    </div>
-    <div>
-      <h3><a href="https://egpbos.nl/timezone-compare/">Timezone compare</a></h3>
-      <p>Shows what a time is in several time zones at once, so a meeting across countries does not land at 3 a.m. for someone.</p>
-      <p class="credit"><a href="https://egpbos.nl/timezone-compare/">Open</a> &middot; <a href="https://github.com/egpbos/timezone-compare">Source</a></p>
-    </div>
-  </article>
-
-  <article class="vibearium-card">
-    <div class="vibearium-figure">
-      <img src="/assets/vibearium/rse-selftest-drawing.webp" alt="Hand drawing of the line if coder and researcher, return, with a rocket">
-      <img class="coloured" src="/assets/vibearium/rse-selftest-coloured.webp" alt="" aria-hidden="true">
-    </div>
-    <div>
-      <h3><a href="https://egpbos.nl/rseselftest/">RSE self-test</a></h3>
-      <p>Asks whether you are already a research software engineer, and suggests what to work on next.</p>
-      <p class="credit"><a href="https://egpbos.nl/rseselftest/">Open</a> &middot; <a href="https://github.com/egpbos/rseselftest">Source</a></p>
-    </div>
-  </article>
-
-  <article class="vibearium-card">
-    <div class="vibearium-figure">
-      <img src="/assets/vibearium/coalitiestatengeneraal-drawing.webp" alt="Hand drawing of a circle split in two halves, 76 in the top half and 38 in the bottom half">
-      <img class="coloured" src="/assets/vibearium/coalitiestatengeneraal-coloured.webp" alt="" aria-hidden="true">
-    </div>
-    <div>
-      <h3><a href="https://egpbos.nl/coalitiestatengeneraal/">Coalitiestatengeneraal</a></h3>
-      <p>Works out which coalitions are possible for the Dutch parliament, with both chambers counted.</p>
-      <p class="credit"><a href="https://egpbos.nl/coalitiestatengeneraal/">Open</a> &middot; <a href="https://github.com/egpbos/coalitiestatengeneraal">Source</a></p>
-    </div>
-  </article>
-
-  <article class="vibearium-card vibearium-card--wide">
-    <div class="vibearium-figure">
-      <img src="/assets/vibearium/ytsum-drawing.webp" alt="Hand drawing of a funnel with clickbait, filler and bla flowing in, and tl;dw below it">
-      <img class="coloured" src="/assets/vibearium/ytsum-coloured.webp" alt="" aria-hidden="true">
-    </div>
-    <div>
-      <h3><a href="https://github.com/egpbos/ytsum">ytsum</a></h3>
-      <p>Summarizes a YouTube video from its transcript: the short version, the main points, the topics, and how much of the video is filler. It runs on the command line, with a local model or Gemini.</p>
-      <p class="credit"><a href="https://github.com/egpbos/ytsum">Source</a></p>
-    </div>
-  </article>
+  {% for tool in site.data.vibearium %}
+    {% assign dates = site.data.dates[tool.slug] %}
+    <article class="vibearium-card{% if tool.wide %} vibearium-card--wide{% endif %}">
+      <div class="vibearium-figure">
+        <img src="/assets/vibearium/{{ tool.slug }}-drawing.webp" alt="{{ tool.alt }}">
+        <img class="coloured" src="/assets/vibearium/{{ tool.slug }}-coloured.webp" alt="" aria-hidden="true">
+      </div>
+      <div>
+        <h3>{% if tool.url %}<a href="{{ tool.url }}">{{ tool.name }}</a>{% else %}<a href="https://github.com/{{ tool.repo }}">{{ tool.name }}</a>{% endif %}</h3>
+        <p>{{ tool.description }}</p>
+        <p class="credit">
+          {% if tool.url %}<a href="{{ tool.url }}">Open</a> &middot; {% endif %}<a href="https://github.com/{{ tool.repo }}">Source</a>
+          {% if dates %}
+            {% assign first_month = dates.first | date: "%Y-%m" %}
+            {% assign last_month = dates.last | date: "%Y-%m" %}
+            &middot;
+            {% if first_month == last_month %}
+              {{ dates.last | date: "%B %Y" }}
+            {% else %}
+              since {{ dates.first | date: "%B %Y" }}, updated {{ dates.last | date: "%B %Y" }}
+            {% endif %}
+          {% endif %}
+        </p>
+        {% if tool.context and tool.context != "" %}
+          <details class="vibearium-context">
+            <summary>Why I built it</summary>
+            <p>{{ tool.context }}</p>
+          </details>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
 </section>

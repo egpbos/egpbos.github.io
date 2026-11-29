@@ -1,0 +1,35 @@
+name: Refresh Vibearium dates
+
+# GitHub Pages builds the site itself, so a rebuild in this repository does not
+# touch the live site. Refreshing the commit dates needs a commit: pushing the
+# updated _data/dates.json is what makes Pages rebuild with the new dates.
+on:
+  schedule:
+    - cron: "15 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dates:
+    name: Refresh commit dates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Fetch commit dates
+        run: sh scripts/vibearium-dates.sh
+
+      - name: Commit when the dates changed
+        run: |
+          if git diff --quiet -- _data/dates.json; then
+            echo "dates unchanged, nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898245+github-actions[bot]@users.noreply.github.com"
+          git add _data/dates.json
+          git commit -m "Refresh the Vibearium commit dates"
+          git push

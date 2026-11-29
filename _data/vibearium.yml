@@ -1,0 +1,42 @@
+# One entry per Vibearium tool. The dates are not here: the monthly
+# refresh workflow writes them into _data/dates.json. See AGENTS.md for how to
+# add a tool.
+- slug: allage
+  name: Allage
+  url: https://egpbos.nl/allage/
+  repo: egpbos/allage
+  alt: "Pencil drawing of a layered cake with one lit candle and two planets"
+  description: "Adds up the ages of everyone in a group and finds the group age anniversaries. Handy for a shared birthday cake."
+  context: ""
+
+- slug: timezone-compare
+  name: Timezone compare
+  url: https://egpbos.nl/timezone-compare/
+  repo: egpbos/timezone-compare
+  alt: "Hand drawing of two clock faces, one labelled Paris and one labelled Acapulco, with a step line of the year below"
+  description: "Shows what a time is in several time zones at once, so a meeting across countries does not land at 3 a.m. for someone."
+  context: ""
+
+- slug: rse-selftest
+  name: RSE self-test
+  url: https://egpbos.nl/rseselftest/
+  repo: egpbos/rseselftest
+  alt: "Hand drawing of the line if coder and researcher, return, with a rocket"
+  description: "Asks whether you are already a research software engineer, and suggests what to work on next."
+  context: ""
+
+- slug: coalitiestatengeneraal
+  name: Coalitiestatengeneraal
+  url: https://egpbos.nl/coalitiestatengeneraal/
+  repo: egpbos/coalitiestatengeneraal
+  alt: "Hand drawing of a circle split in two halves, 76 in the top half and 38 in the bottom half"
+  description: "Works out which coalitions are possible for the Dutch parliament, with both chambers counted."
+  context: "I wanted to try the WebAssembly build of Voila, which runs a Jupyter notebook in the browser without a server. The coalition calculation is small enough for that."
+
+- slug: ytsum
+  name: ytsum
+  repo: egpbos/ytsum
+  alt: "Hand drawing of a funnel with clickbait, filler and bla flowing in, and tl;dw below it"
+  description: "Summarizes a YouTube video from its transcript: the short version, the main points, the topics, and how much of the video is filler. It runs on the command line, with a local model or Gemini."
+  wide: true
+  context: ""
