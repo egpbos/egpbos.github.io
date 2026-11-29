@@ -2,7 +2,6 @@
 layout: vibearium
 title: Timezone compare
 slug: timezone-compare
-order: 2
 drawing: /assets/vibearium/timezone-compare-drawing.webp
 coloured: /assets/vibearium/timezone-compare-coloured.webp
 alt: "Hand drawing of two clock faces, one labelled Paris and one labelled Acapulco, with a step line of the year below"

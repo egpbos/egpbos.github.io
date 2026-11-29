@@ -2,7 +2,6 @@
 layout: vibearium
 title: RSE self-test
 slug: rse-selftest
-order: 3
 drawing: /assets/vibearium/rse-selftest-drawing.webp
 coloured: /assets/vibearium/rse-selftest-coloured.webp
 alt: "Hand drawing of the line if coder and researcher, return, with a rocket"

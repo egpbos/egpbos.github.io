@@ -2,7 +2,6 @@
 layout: vibearium
 title: ytsum
 slug: ytsum
-order: 5
 drawing: /assets/vibearium/ytsum-drawing.webp
 coloured: /assets/vibearium/ytsum-coloured.webp
 alt: "Hand drawing of a funnel with clickbait, filler and bla flowing in, and tl;dw below it"

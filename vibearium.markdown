@@ -14,20 +14,35 @@ Some of these repos have no licence yet. If you want to reuse one, open an issue
 <p class="vibearium-hint">Click titles for more.</p>
 
 <section class="vibearium-grid">
-  {% assign tools = site.vibearium | sort: 'order' %}
-  {% for tool in tools %}
-    <article class="vibearium-card{% if tool.wide %} vibearium-card--wide{% endif %}">
-      <div class="vibearium-figure">
-        <img src="{{ tool.drawing }}" alt="{{ tool.alt }}">
-        <img class="coloured" src="{{ tool.coloured }}" alt="" aria-hidden="true">
-      </div>
-      <div>
-        <h3><a href="{{ tool.url }}">{{ tool.title }}</a></h3>
-        <p>{{ tool.description }}</p>
-        <p class="credit">
-          {% include vibearium-links.html tool_url=tool.tool_url repo=tool.repo slug=tool.slug %}
-        </p>
-      </div>
-    </article>
+  {% comment %}
+  Newest update first. The dates live in _data/dates.json, so pair every slug
+  with its last commit date and sort the pairs.
+  {% endcomment %}
+  {% assign pairs = "" %}
+  {% for tool in site.vibearium %}
+    {% assign dates = site.data.dates[tool.slug] %}
+    {% if dates %}
+      {% assign pairs = pairs | append: dates.last | append: "|" | append: tool.slug | append: "," %}
+    {% endif %}
+  {% endfor %}
+  {% assign ordered = pairs | split: "," | sort | reverse %}
+  {% for pair in ordered %}
+    {% if pair %}
+      {% assign slug = pair | split: "|" | last %}
+      {% assign tool = site.vibearium | where: "slug", slug | first %}
+      <article class="vibearium-card{% if tool.wide %} vibearium-card--wide{% endif %}">
+        <div class="vibearium-figure">
+          <img src="{{ tool.drawing }}" alt="{{ tool.alt }}">
+          <img class="coloured" src="{{ tool.coloured }}" alt="" aria-hidden="true">
+        </div>
+        <div>
+          <h3><a href="{{ tool.url }}">{{ tool.title }}</a></h3>
+          <p>{{ tool.description }}</p>
+          <p class="credit">
+            {% include vibearium-links.html tool_url=tool.tool_url repo=tool.repo slug=tool.slug %}
+          </p>
+        </div>
+      </article>
+    {% endif %}
   {% endfor %}
 </section>

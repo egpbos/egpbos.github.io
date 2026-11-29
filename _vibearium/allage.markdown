@@ -2,7 +2,6 @@
 layout: vibearium
 title: Allage
 slug: allage
-order: 1
 drawing: /assets/vibearium/allage-drawing.webp
 coloured: /assets/vibearium/allage-coloured.webp
 alt: "Pencil drawing of a layered cake with one lit candle and two planets"

@@ -2,7 +2,6 @@
 layout: vibearium
 title: Coalitiestatengeneraal
 slug: coalitiestatengeneraal
-order: 4
 drawing: /assets/vibearium/coalitiestatengeneraal-drawing.webp
 coloured: /assets/vibearium/coalitiestatengeneraal-coloured.webp
 alt: "Hand drawing of a circle split in two halves, 76 in the top half and 38 in the bottom half"
