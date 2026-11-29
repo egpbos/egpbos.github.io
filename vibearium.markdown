@@ -2,10 +2,12 @@
 layout: page
 title: Vibearium
 permalink: /vibearium/
-description: "Small tools and webapps Patrick Bos has built, with a hand-drawn icon for each one: Allage, Timezone compare, RSE self-test, Coalitiestatengeneraal and ytsum."
+description: "Small tools and webapps Patrick Bos has vibe-coded, with a hand-drawn icon for each one: Allage, Timezone compare, RSE self-test, Coalitiestatengeneraal and ytsum."
 ---
 
-Small tools and webapps I have built, most of them to fix one annoyance I had. They are small, they do one thing, and each has its own drawing. Hover a card to see the coloured version of the drawing.
+Small tools and webapps I ~built with a lot of AI assistance~ vibe-coded, most of them to fix one annoyance I had.
+
+Since AI did most of the coding work, I drew the illustrations. The colorized versions are made using FLUX.2-klein-4B. This page itself was also completely vibe-coded.
 
 <section class="vibearium-grid">
   <article class="vibearium-card">
