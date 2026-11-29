@@ -17,7 +17,7 @@ I help research groups and organizations make scientific code faster, more relia
 
 I'm also interested in developing and applying explainable AI (XAI) methods, especially for scientific machine learning.
 
-[Email me](mailto:egpbos@gmail.com) · [CV (PDF)](/files/CV_Patrick_Bos_20250324.pdf) · [Work](/work/) · [Blog](/blog/) · [About](/about/)
+[Email me](mailto:egpbos@gmail.com) · [CV (PDF)](/files/CV_Patrick_Bos_20250324.pdf) · [Work](/work/) · [Vibearium](/vibearium/) · [Blog](/blog/) · [About](/about/)
 
 🇳🇱
 
@@ -27,4 +27,4 @@ Ik help onderzoeksgroepen en organisaties wetenschappelijke code sneller, betrou
 
 Ik heb daarnaast interesse in het ontwikkelen en toepassen van explainable AI (XAI)-methoden, vooral voor machine learning in de wetenschap.
 
-[E-mail mij](mailto:egpbos@gmail.com) · [CV (PDF)](/files/CV_Patrick_Bos_20250324.pdf) · [Werk](/work/) · [Blog](/blog/) · [Over mij](/about/)
+[E-mail mij](mailto:egpbos@gmail.com) · [CV (PDF)](/files/CV_Patrick_Bos_20250324.pdf) · [Werk](/work/) · [Vibearium](/vibearium/) · [Blog](/blog/) · [Over mij](/about/)

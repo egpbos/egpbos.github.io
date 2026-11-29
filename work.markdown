@@ -77,10 +77,6 @@ Selected projects and tools I have built or worked on. The [About](/about/) page
   </div>
 </section>
 
-## Vibearium
-
-Small tools and webapps I have built recently, mostly with a lot of AI assistance. They have a page of their own: [Vibearium](/vibearium/).
-
 ## Publications
 
 My research papers are easiest to browse on [arXiv](https://arxiv.org/search/?searchtype=author&query=Bos%2C%20E%20G%20P), [Google Scholar](https://scholar.google.com/citations?user=3Le2IcUAAAAJ), [dblp](https://dblp.org/pers/hd/b/Bos:E=_G=_Patrick) or [ADS](https://ui.adsabs.harvard.edu/search/q=author%3A%22Bos%2C%20E%20G%20P%22). My study of dark energy and cosmic voids also led to a [New Scientist article](https://web.archive.org/web/20221206144504/https://www.newscientist.com/article/mg21628924-100-dark-energy-hints-hidden-in-cosmic-voids/).
