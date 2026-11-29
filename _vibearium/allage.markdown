@@ -11,5 +11,6 @@ tool_url: https://egpbos.nl/allage/
 repo: egpbos/allage
 ---
 
-My wife figured out that our and the kids' ages added up to exactly 100 years on a holiday.
+My wife figured out that the ages of us and the kids' added up to exactly 100 years on a holiday.
+
 I generalized the concept until all meaning was lost and then generalized it some more so that any group of people can find an anniversary on any day they like (provided they aren't tied to Earth).

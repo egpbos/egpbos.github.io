@@ -12,5 +12,7 @@ repo: egpbos/timezone-compare
 ---
 
 When I started my current job, my agenda quickly filled up with cross-continental meetings from both the ALMA and PROTEUS collaborations.
+
 Shifting meeting times turned out to be a big conversation starter.
+
 I found my puny human working memory did not suffice to keep track of such conversations, so I made this tool to visualize the situation.

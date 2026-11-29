@@ -12,5 +12,7 @@ repo: egpbos/rseselftest
 ---
 
 I wanted to introduce myself to my new colleagues at Kapteyn and explain to them what my job as an RSE actually is and why that matters to them.
+
 Astronomers can be considered RSEs themselves in many cases.
+
 I built this little self-test tool to show that to them, because Menti didn't allow me to do multiple questions.
