@@ -11,7 +11,7 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
   <article class="vibearium-card">
     <div class="vibearium-figure">
       <img src="/assets/vibearium/allage-drawing.webp" alt="Pencil drawing of a layered cake with one lit candle and two planets">
-      <img class="flat" src="/assets/vibearium/allage-flat.webp" alt="" aria-hidden="true">
+      <img class="coloured" src="/assets/vibearium/allage-coloured.webp" alt="" aria-hidden="true">
     </div>
     <div>
       <h3><a href="https://egpbos.nl/allage/">Allage</a></h3>
@@ -23,7 +23,7 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
   <article class="vibearium-card">
     <div class="vibearium-figure">
       <img src="/assets/vibearium/timezone-compare.svg" alt="" aria-hidden="true">
-      <img class="flat" src="/assets/vibearium/timezone-compare-flat.svg" alt="" aria-hidden="true">
+      <img class="coloured" src="/assets/vibearium/timezone-compare-coloured.svg" alt="" aria-hidden="true">
     </div>
     <div>
       <h3><a href="https://egpbos.nl/timezone-compare/">Timezone compare</a></h3>
@@ -35,7 +35,7 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
   <article class="vibearium-card">
     <div class="vibearium-figure">
       <img src="/assets/vibearium/rse-selftest.svg" alt="" aria-hidden="true">
-      <img class="flat" src="/assets/vibearium/rse-selftest-flat.svg" alt="" aria-hidden="true">
+      <img class="coloured" src="/assets/vibearium/rse-selftest-coloured.svg" alt="" aria-hidden="true">
     </div>
     <div>
       <h3><a href="https://egpbos.nl/rseselftest/">RSE self-test</a></h3>
@@ -47,7 +47,7 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
   <article class="vibearium-card">
     <div class="vibearium-figure">
       <img src="/assets/vibearium/coalitiestatengeneraal.svg" alt="" aria-hidden="true">
-      <img class="flat" src="/assets/vibearium/coalitiestatengeneraal-flat.svg" alt="" aria-hidden="true">
+      <img class="coloured" src="/assets/vibearium/coalitiestatengeneraal-coloured.svg" alt="" aria-hidden="true">
     </div>
     <div>
       <h3><a href="https://egpbos.nl/coalitiestatengeneraal/">Coalitiestatengeneraal</a></h3>
@@ -59,7 +59,7 @@ Small tools and webapps I have built, most of them to fix one annoyance I had. T
   <article class="vibearium-card vibearium-card--wide">
     <div class="vibearium-figure">
       <img src="/assets/vibearium/ytsum.svg" alt="" aria-hidden="true">
-      <img class="flat" src="/assets/vibearium/ytsum-flat.svg" alt="" aria-hidden="true">
+      <img class="coloured" src="/assets/vibearium/ytsum-coloured.svg" alt="" aria-hidden="true">
     </div>
     <div>
       <h3><a href="https://github.com/egpbos/ytsum">ytsum</a></h3>

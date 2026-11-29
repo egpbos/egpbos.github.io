@@ -39,7 +39,22 @@ different glyph, adjust those rules.
 smallest dot the line work keeps (default 40). A lighter pencil drawing needs a
 lower threshold in `crop_to_content`.
 
+## The two coloured versions
+
+The hover image of a card is the coloured version of the drawing. Two routes
+produce it:
+
+- `flat-colour.py`, described above. It fills the shapes in the line work with
+  flat colour. Fast, no model needed.
+- The local model setup in `~/code/local-image-gen`. It redraws the drawing in
+  flat colour from the drawing itself, and takes about 30 seconds per image on
+  this machine.
+
+Both write to `assets/vibearium/<glyph>-coloured.webp` or
+`assets/vibearium/<glyph>-coloured.svg`. Allage uses the model version. The
+other four use the flat fill of the line drawings.
+
 Only Allage comes from a paper sketch. The icons for Timezone compare, RSE
 self-test, Coalitiestatengeneraal and ytsum are plain line drawings, with a hand
-made `-flat.svg` counterpart. Replace them the same way once the sketches are in
-this folder.
+made `-coloured.svg` counterpart. Replace them the same way once the sketches are
+in this folder.

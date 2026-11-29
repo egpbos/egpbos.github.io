@@ -172,18 +172,18 @@
   height: 100%;
 }
 
-.vibearium-figure .flat {
+.vibearium-figure .coloured {
   opacity: 0;
   transition: opacity 0.18s ease;
 }
 
-.vibearium-card:hover .flat,
-.vibearium-card:focus-within .flat {
+.vibearium-card:hover .coloured,
+.vibearium-card:focus-within .coloured {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vibearium-figure .flat {
+  .vibearium-figure .coloured {
     transition: none;
   }
 }
