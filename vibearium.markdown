@@ -5,9 +5,7 @@ permalink: /vibearium/
 description: "Small tools and webapps Patrick Bos has vibe-coded, with a hand-drawn icon for each one: Allage, Timezone compare, RSE self-test, Coalitiestatengeneraal and ytsum."
 ---
 
-Small tools and webapps I vibe-coded, most of them to fix one annoyance I had.
-
-Since AI did most of the coding work, I drew the illustrations. The colorized versions are made using FLUX.2-klein-4B. This page itself was also completely vibe-coded.
+Small tools and webapps I vibe-coded, with some human-hand-drawn illustrations besides them because I felt slightly bad for having the agents do *everything* (the colorized versions are again AI-made using FLUX.2-klein-4B, though).
 
 Some of these repos have no licence yet. If you want to reuse one, open an issue in the repo and I will probably add an open source licence.
 
