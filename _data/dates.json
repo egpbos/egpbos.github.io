@@ -1,7 +1,7 @@
 {
-  "allage": {"first": "2026-09-05", "last": "2026-09-05"},
-  "coalitiestatengeneraal": {"first": "2025-10-03", "last": "2026-02-23"},
-  "rse-selftest": {"first": "2026-09-13", "last": "2026-10-06"},
-  "timezone-compare": {"first": "2026-03-03", "last": "2026-03-10"},
-  "ytsum": {"first": "2026-11-28", "last": "2026-11-28"}
+  "allage": {"first": "", "last": ""},
+  "coalitiestatengeneraal": {"first": "", "last": ""},
+  "rse-selftest": {"first": "", "last": ""},
+  "timezone-compare": {"first": "", "last": ""},
+  "ytsum": {"first": "", "last": ""}
 }
